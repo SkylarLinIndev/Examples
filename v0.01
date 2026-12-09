@@ -1,0 +1,71 @@
+--[[
+    Simple Rayfield UI Example
+    Tab + Buttons
+    Professional structure for exploit scripts
+]]
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Simple Hub",
+    LoadingTitle = "Rayfield Interface",
+    LoadingSubtitle = "Basic Tab + Buttons",
+    ConfigurationSaving = {
+        Enabled = false,
+        FolderName = "SimpleHub",
+        FileName = "Config"
+    },
+    Discord = {
+        Enabled = false,
+        Invite = "",
+        RememberJoins = false
+    },
+    KeySystem = false
+})
+
+-- Main Tab
+local MainTab = Window:CreateTab("Main", 4483362458) -- Icon ID optional
+
+-- Buttons
+MainTab:CreateButton({
+    Name = "Print Hello",
+    Callback = function()
+        print("[SimpleHub] Hello from Rayfield")
+        Rayfield:Notify({
+            Title = "Button Pressed",
+            Content = "Hello button executed successfully.",
+            Duration = 3,
+            Image = 4483362458
+        })
+    end,
+})
+
+MainTab:CreateButton({
+    Name = "Toggle Example",
+    Callback = function()
+        print("[SimpleHub] Toggle button clicked")
+    end,
+})
+
+MainTab:CreateButton({
+    Name = "Destroy UI",
+    Callback = function()
+        Rayfield:Destroy()
+    end,
+})
+
+-- Optional second tab for structure
+local MiscTab = Window:CreateTab("Misc", 4483362458)
+
+MiscTab:CreateButton({
+    Name = "Test Notification",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Notification",
+            Content = "This is a test notification from Misc tab.",
+            Duration = 4
+        })
+    end,
+})
+
+print("[SimpleHub] Loaded successfully.")
