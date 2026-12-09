@@ -1,60 +1,56 @@
 --[[
-    Simple Rayfield UI Example
-    Tab + Buttons
-    Professional structure for exploit scripts
+    Simple Tab + Buttons
+    Rayfield Gen2 (no GetObjects)
 ]]
 
-local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/gen2"))()
 
 local Window = Rayfield:CreateWindow({
     Name = "Simple Hub",
-    LoadingTitle = "Rayfield Interface",
-    LoadingSubtitle = "Basic Tab + Buttons",
+    LoadingTitle = "Rayfield Gen2",
+    LoadingSubtitle = "Tab + Buttons Example",
+    Theme = "Default",
     ConfigurationSaving = {
         Enabled = false,
         FolderName = "SimpleHub",
         FileName = "Config"
     },
     Discord = {
-        Enabled = false,
-        Invite = "",
-        RememberJoins = false
+        Enabled = false
     },
     KeySystem = false
 })
 
 -- Main Tab
-local MainTab = Window:CreateTab("Main", 4483362458) -- Icon ID optional
+local MainTab = Window:CreateTab("Main", 4483362458)
 
--- Buttons
 MainTab:CreateButton({
     Name = "Print Hello",
     Callback = function()
-        print("[SimpleHub] Hello from Rayfield")
+        print("[SimpleHub] Hello from Rayfield Gen2")
         Rayfield:Notify({
             Title = "Button Pressed",
             Content = "Hello button executed successfully.",
-            Duration = 3,
-            Image = 4483362458
+            Duration = 3
         })
-    end,
+    end
 })
 
 MainTab:CreateButton({
-    Name = "Toggle Example",
+    Name = "Test Action",
     Callback = function()
-        print("[SimpleHub] Toggle button clicked")
-    end,
+        print("[SimpleHub] Test button clicked")
+    end
 })
 
 MainTab:CreateButton({
     Name = "Destroy UI",
     Callback = function()
         Rayfield:Destroy()
-    end,
+    end
 })
 
--- Optional second tab for structure
+-- Misc Tab
 local MiscTab = Window:CreateTab("Misc", 4483362458)
 
 MiscTab:CreateButton({
@@ -65,7 +61,7 @@ MiscTab:CreateButton({
             Content = "This is a test notification from Misc tab.",
             Duration = 4
         })
-    end,
+    end
 })
 
-print("[SimpleHub] Loaded successfully.")
+print("[SimpleHub] Loaded successfully with Rayfield Gen2")
